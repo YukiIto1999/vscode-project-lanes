@@ -26,7 +26,7 @@
 | 作業中の確認 | 触れた性質のテストだけ（`npm test -- <path>`）                                                                                                                                        |
 | 受入         | `npm run check && npm test && npm run test:release && npm run build && npm run test:e2e`（`ci.yml` の `verify` と同じ列。`e2e-latest-vscode` は同じ e2e を最新の VS Code で走らせる） |
 
-受入は送る候補に一度走らせ、同じ内容で重ねて待たない。テストの置き場（`src/**/*.test.ts`、`test/`）の外の判定器は、他の設定と同居する `vite.config.mts`（`test`・`lint`）、`package.json` の `scripts`、`.github/workflows/*.yml` だけで、`.gitattributes` には宣言しない。これらを変えたら、差分の説明で判定器の変更として挙げる。
+受入は送る候補に一度走らせ、同じ内容で重ねて待たない。受入の判定は、`develop` へ push した commit を checkout した `ci.yml` の `verify`（リリースでは `main` へ push した commit を checkout した `release.yml` の同じ列）の結果であり、判定した内容は送った commit と一致する。手元の作業木で同じ列を走らせた結果は、受入の判定にしない。テストの置き場（`src/**/*.test.ts`、`test/`）の外の判定器は、他の設定と同居する `vite.config.mts`（`test`・`lint`）、`package.json` の `scripts`、`.github/workflows/*.yml` だけで、`.gitattributes` には宣言しない。これらを変えたら、差分の説明で判定器の変更として挙げる。
 
 ## マージ
 
