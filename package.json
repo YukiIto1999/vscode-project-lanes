@@ -42,11 +42,11 @@
     "@vscode/vsce": "4.1.0",
     "jszip": "3.10.1",
     "typescript": "^5.7.0",
-    "vite-plus": "^1.4.0"
+    "vite-plus": "^1.11.0"
   },
   "overrides": {
     "@vscode/vsce": {
-      "minimatch": "11.0.3"
+      "minimatch": "^11.0.10"
     }
   },
   "contributes": {
